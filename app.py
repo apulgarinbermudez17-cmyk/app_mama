@@ -38,8 +38,8 @@ def _render_login() -> None:
             return
         try:
             session_info = sign_in_with_password(email, password)
-            st.session_state["auth"] = session_info
-            st.rerun()
+            except Exception as exc:
+            st.error(f"Error de inicio de sesión: {exc}")
         except PermissionError as exc:
             st.error(str(exc))
         except Exception:
