@@ -8,7 +8,7 @@ MOBILE_CSS = """
 <style>
 /* Contenedor optimizado para pantallas móviles y escritorio */
 .block-container {
-    padding-top: 1.2rem;
+    padding-top: 4.2rem;
     padding-bottom: 3rem;
     max-width: 960px;
 }
