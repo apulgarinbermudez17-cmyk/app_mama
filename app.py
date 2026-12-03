@@ -32,18 +32,18 @@ def _render_login() -> None:
         password = st.text_input("Contraseña", type="password")
         submit = st.form_submit_button("Iniciar sesión", type="primary", use_container_width=True)
 
-   if submit:
-        if not email.strip() or not password:
-            st.error("Ingresa tu correo y contraseña.")
-            return
-        try:
-            session_info = sign_in_with_password(email, password)
-            st.session_state["auth"] = session_info
-            st.rerun()
-        except PermissionError as exc:
-            st.error(str(exc))
-        except Exception as exc:
-            st.error(f"Error de inicio de sesión: {exc}")
+if submit:
+    if not email.strip() or not password:
+        st.error("Ingresa tu correo y contraseña.")
+        return
+    try:
+        session_info = sign_in_with_password(email, password)
+        st.session_state["auth"] = session_info
+        st.rerun()
+    except PermissionError as exc:
+        st.error(str(exc))
+    except Exception as exc:
+        st.error(f"Error de inicio de sesión: {exc}")
 
 def main() -> None:
     auth = st.session_state.get("auth")
